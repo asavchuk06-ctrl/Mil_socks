@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mil_socks — Вязаные носки и уют</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            background-color: #fef9f2;
+            color: #3a2a2a;
+            line-height: 1.5;
+        }
+
+        .top-bar {
+            background-color: #fffaf5;
+            border-bottom: 1px solid #f0e2d4;
+            padding: 0.8rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #b47c5e;
+            letter-spacing: 1px;
+        }
+
+        header {
+            padding: 1.5rem 2rem 0.8rem;
+            text-align: center;
+            background: #fef9f2;
+        }
+
+        .logo h1 {
+            font-family: 'Georgia', serif;
+            font-size: 2.8rem;
+            color: #9b6a4c;
+            letter-spacing: 2px;
+            font-weight: normal;
+        }
+        .logo p {
+            color: #b2886a;
+            font-style: italic;
+            margin-top: 0.3rem;
+        }
+
+        nav {
+            background: white;
+            padding: 0.8rem 1rem;
+            text-align: center;
+            border-top: 1px solid #f3e5d9;
+            border-bottom: 1px solid #f3e5d9;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: #5f3e2e;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            padding: 0.2rem 0;
+        }
+        nav a:hover {
+            color: #c17a4b;
+            border-bottom: 2px solid #c17a4b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .welcome {
+            background: #fff4eb;
+            border-radius: 40px;
+            padding: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        }
+        .welcome h2 {
+            font-size: 2rem;
+            color: #7a4f36;
+            margin-bottom: 1rem;
+        }
+        .welcome p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 1rem auto;
+            color: #564536;
+        }
+
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: #ffffff;
+            border-radius: 35px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            align-items: center;
+        }
+        .about-text {
+            flex: 2;
+        }
+        .about-text h2 {
+            font-size: 2rem;
+            color: #9b6a4c;
+            margin-bottom: 1rem;
+        }
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0 0.5rem;
+            color: #b47c5e;
+        }
+        .about-text p {
+            margin-bottom: 0.8rem;
+        }
+        .signature {
+            font-style: italic;
+            margin-top: 1rem;
+            color: #b47c5e;
+            font-weight: 500;
+        }
+        .about-photo {
+            flex: 1;
+            background-color: #e9dbcf;
+            border-radius: 30px;
+            height: 280px;
+            background-image: url('Ирина.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .products-section {
+            margin-bottom: 3rem;
+        }
+        .products-section h2 {
+            font-size: 2rem;
+            color: #9b6a4c;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .category-card {
+            background: white;
+            width: 260px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            text-align: center;
+            padding-bottom: 1.2rem;
+        }
+        .category-card:hover {
+            transform: translateY(-6px);
+        }
+        .cat-img {
+            height: 220px;
+            background-color: #eedfcb;
+            background-size: cover;
+            background-position: center;
+        }
+        .category-card h3 {
+            font-size: 1.6rem;
+            margin: 1rem 0 0.4rem;
+            color: #6f4a33;
+        }
+        .btn-sm {
+            display: inline-block;
+            background: #b47c5e;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-sm:hover {
+            background: #9b6346;
+        }
+
+        /* НОВЫЙ БЛОК УХОДА (подробный) */
+        .care-detailed {
+            background: #fefaf5;
+            border-radius: 40px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .care-detailed h2 {
+            font-size: 2rem;
+            color: #7a4f36;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .care-block {
+            margin-bottom: 2rem;
+        }
+        .care-block h3 {
+            font-size: 1.6rem;
+            color: #b47c5e;
+            margin-bottom: 1rem;
+            border-left: 5px solid #b47c5e;
+            padding-left: 1rem;
+        }
+        .care-block ol, .care-block ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        .care-block li {
+            margin: 0.7rem 0;
+            line-height: 1.5;
+        }
+        .tip {
+            background: #fff2e6;
+            padding: 1rem;
+            border-radius: 30px;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        /* КОНТАКТЫ С ФОРМОЙ */
+        .contact-full {
+            background: #fff9f4;
+            border-radius: 40px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .contact-info-col {
+            flex: 1;
+            min-width: 220px;
+        }
+        .contact-form-col {
+            flex: 1.5;
+        }
+        .contact-full h2 {
+            font-size: 1.9rem;
+            color: #9b6a4c;
+            margin-bottom: 1rem;
+        }
+        .contact-info-col p {
+            margin: 0.8rem 0;
+            font-size: 1.05rem;
+        }
+        .social-icons {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .social-icons a {
+            text-decoration: none;
+            background: #e2cfbe;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            color: #5f3e2e;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: 0.2s;
+        }
+        .social-icons a:hover {
+            background: #c9b19c;
+        }
+        .contact-form-col input, .contact-form-col textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0 1rem;
+            border: 1px solid #eedbcb;
+            border-radius: 30px;
+            font-family: inherit;
+            background: white;
+        }
+        .contact-form-col textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .contact-form-col button {
+            background: #b47c5e;
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .contact-form-col button:hover {
+            background: #9b6346;
+        }
+
+        footer {
+            background: #e8ddd2;
+            text-align: center;
+            padding: 1.5rem;
+            color: #5e3e2e;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            nav { gap: 1rem; }
+            .logo h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .contact-full { flex-direction: column; }
+            .care-block ol, .care-block ul { margin-left: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <h1>Mil_socks</h1>
+    </div>
+    <nav>
+        <!-- Изменено: "Дом" на "Главная" -->
+        <a href="#">Главная</a>
+        <a href="#ready">Готовые изделия</a>
+        <a href="#care">Уход за изделиями</a>
+        <a href="#about">Обо мне</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- Добро пожаловать -->
+    <div class="welcome">
+        <h2>Добро пожаловать в мой маленький носочный мир!</h2>
+        <p>Вяжу носки для всей семьи. В моих носочках не только тепло и уютно, но и красиво. Поэтому хочу показать всю прелесть такого нужного и важного аксессуара, а также поделиться другими не менее душевными изделиями.</p>
+        <p>На этом сайте Вы найдете готовые работы, в которые я вкладываю частичку своей души, заботы и хорошего настроения! И, конечно, если вам понравится, вы сможете подарить себе или дорогим Вам людям вязаное чудо, которое согреет всех без исключения своими теплом и любовью.</p>
+    </div>
+
+    <!-- Обо мне -->
+    <div id="about" class="about">
+        <div class="about-text">
+            <h2>Обо мне</h2>
+            <h3>Всем привет!</h3>
+            <p>Я Ирина и добро пожаловать в мой маленький вязальный мир!</p>
+            <p>В этом месте мне хочется, чтобы каждый чувствовал себя как дома, поэтому постараюсь окутать вас теплом и уютом с помощью моих вязаных носочков и других изделий.  
+            Буду рада всем, кто неравнодушен к творчеству во всех его проявлениях, мои двери открыты для тех, кто вдохновляет и хочет вдохновиться, для общения и общих интересов - вместе всегда веселее!</p>
+            <div class="signature">Всех обняла! Ваша Ирина</div>
+        </div>
+        <div class="about-photo"></div>
+    </div>
+
+    <!-- Готовые изделия -->
+    <div id="ready" class="products-section">
+        <h2>Готовые изделия</h2>
+        <div class="categories">
+            <div class="category-card">
+                <div class="cat-img" style="background-image: url('игрушки.jpg');"></div>
+                <h3>Игрушки</h3>
+                <button class="btn-sm" onclick="location.href='toys.html'">Найти друга</button>
+            </div>
+            <div class="category-card">
+                <div class="cat-img" style="background-image: url('носочки.jpg');"></div>
+                <h3>Носочки</h3>
+                <button class="btn-sm" onclick="location.href='socks.html'">Выбрать пару</button>
+            </div>
+            <div class="category-card">
+                <div class="cat-img" style="background-image: url('хвойный лес.jpg');"></div>
+                <h3>Пряжа в пасмах</h3>
+                <button class="btn-sm" onclick="location.href='yarn.html'">Смотреть пряжу</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уход -->
+    <div id="care" class="care-detailed">
+        <h2>Уход за вязаными изделиями</h2>
+        
+        <div class="care-block">
+            <h3>Как стирать вязаные вещи:</h3>
+            <ol>
+                <li>Перед стиркой изделие нужно вывернуть наизнанку.</li>
+                <li>Стирать вязаное изделие нужно вручную при температуре не более 40°.</li>
+                <li>Используйте только мягкие моющие средства (без БИОактивных и отбеливающих веществ). Желательно специальные жидкие средства для деликатных тканей.</li>
+                <li>Средство для стирки предварительно растворить в воде и только потом опускать туда вязаное изделие. Нельзя сыпать порошок на вещь — это испортит цвет.</li>
+                <li>Вязаное изделие нужно подвергать как можно меньшему механическому воздействию (не тереть, аккуратно сжимать). Предварительно замочите на 15–20 минут и постирайте лёгкими "хмакающими" движениями.</li>
+                <li>Полоскать изделие в воде той же температуры или чуть прохладнее.</li>
+                <li>Не выкручивайте, а бережно отжимайте, завернув в махровое полотенце.</li>
+            </ol>
+        </div>
+
+        <div class="care-block">
+            <h3>Как сушить вязаные вещи:</h3>
+            <ol>
+                <li>Сушат вязаные вещи в расправленном виде на горизонтальной поверхности. Вдали от отопительных приборов.</li>
+                <li>Нежелательно сушить в подвешенном состоянии — они могут деформироваться.</li>
+                <li>Нельзя сушить на батареях.</li>
+            </ol>
+        </div>
+
+        <div class="care-block">
+            <h3>Как хранить вязаные вещи:</h3>
+            <ol>
+                <li>Хранить вязаные вещи нужно в сложенном состоянии не очень плотными стопками.</li>
+                <li>При появлении затяжек не обрезайте их, а аккуратно перетяните крючком или иглой на изнаночную сторону и при необходимости закрепите.</li>
+            </ol>
+        </div>
+        <div class="tip">
+            Эти нехитрые советы помогут продлить жизнь Вашим вязаным вещам, и они прослужат Вам очень долго!
+        </div>
+    </div>
+
+    <!-- Контакты -->
+    <div id="contacts" class="contact-full">
+        <div class="contact-info-col">
+            <h2>Контакты</h2>
+            <p><strong>У вас есть идея, вопрос или нужен совет по вязанию?</strong> Напишите мне здесь или в любую социальную сеть, буду рада «связаться» с вами!</p>
+            <p><strong>+7 912 401-87-05</strong></p>
+            <p><strong>irina2507lev@gmail.com</strong></p>
+            <div class="social-icons">
+                <a href="#">Instagram</a>
+                <a href="#">VK</a>
+                <a href="#">Telegram</a>
+            </div>
+            <p style="margin-top: 1rem;"><em>Мои соц. сети:</em></p>
+        </div>
+        <div class="contact-form-col">
+            <h2>Контактная форма</h2>
+            <form id="feedbackForm" action="#" method="post">
+                <label>Ваше имя:</label>
+                <input type="text" name="name" placeholder="">
+                
+                <label>E-mail:</label>
+                <input type="email" name="email" placeholder="">
+                
+                <label>Сообщение, которое Вы хотите оставить:</label>
+                <textarea name="message" placeholder=""></textarea>
+                
+                <button type="submit">Отправить</button>
+            </form>
+            <p id="formResult" style="margin-top: 0.5rem; font-size: 0.9rem;"></p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Mil_socks — Вязаные изделия с душой. Все права защищены.</p>
+    <p>Согреваем ваши сердца и ножки</p>
+</footer>
+
+<script>
+    // плавный скролл
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if(hash === '#') return;
+            if(hash && document.querySelector(hash)) {
+                e.preventDefault();
+                document.querySelector(hash).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // обработка контактной формы
+    const form = document.getElementById('feedbackForm');
+    const resultDiv = document.getElementById('formResult');
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = form.querySelector('input[name="name"]').value.trim();
+            const email = form.querySelector('input[name="email"]').value.trim();
+            const msg = form.querySelector('textarea[name="message"]').value.trim();
+            if(!name || !email) {
+                resultDiv.innerHTML = 'Пожалуйста, заполните имя и email.';
+                resultDiv.style.color = '#b06040';
+                return;
+            }
+            resultDiv.innerHTML = `Спасибо, ${name}! Ваше сообщение отправлено. Я свяжусь с вами в ближайшее время.`;
+            resultDiv.style.color = '#6f8f6a';
+            form.reset();
+            setTimeout(() => { resultDiv.innerHTML = ''; }, 5000);
+        });
+    }
+</script>
+</body>
+</html>

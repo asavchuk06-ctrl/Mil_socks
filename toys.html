@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mil_socks — Игрушки ручной работы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Georgia', serif;
+            background-color: #fef9f2;
+            color: #3a2a2a;
+            line-height: 1.5;
+        }
+
+        header {
+            padding: 1.5rem 2rem 0.8rem;
+            text-align: center;
+            background: #fef9f2;
+        }
+
+        .logo h1 {
+            font-family: 'Georgia', serif;
+            font-size: 2.5rem;
+            color: #9b6a4c;
+            letter-spacing: 2px;
+            font-weight: normal;
+        }
+
+        nav {
+            background: white;
+            padding: 0.8rem 1rem;
+            text-align: center;
+            border-top: 1px solid #f3e5d9;
+            border-bottom: 1px solid #f3e5d9;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: #5f3e2e;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            padding: 0.2rem 0;
+        }
+        nav a:hover {
+            color: #c17a4b;
+            border-bottom: 2px solid #c17a4b;
+        }
+        nav a.active {
+            color: #c17a4b;
+            border-bottom: 2px solid #c17a4b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .page-title h2 {
+            font-size: 2.3rem;
+            color: #7a4f36;
+        }
+        .page-title p {
+            color: #b2886a;
+            font-size: 1.1rem;
+        }
+
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            width: 280px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            text-align: center;
+            padding-bottom: 1.5rem;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 260px;
+            background-color: #eedfcb;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0 0.3rem;
+            color: #6f4a33;
+        }
+
+        .price {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #b47c5e;
+            margin: 0.5rem 0;
+        }
+
+        .btn-order {
+            background: #b47c5e;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+        .btn-order:hover {
+            background: #9b6346;
+        }
+
+        .contact-block {
+            background: #fff4eb;
+            border-radius: 40px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .contact-block h3 {
+            font-size: 1.6rem;
+            color: #9b6a4c;
+            margin-bottom: 1rem;
+        }
+        .contact-info {
+            font-size: 1.1rem;
+            margin: 1rem 0;
+        }
+        .contact-info p {
+            margin: 0.5rem 0;
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-links a {
+            display: inline-block;
+            background: #e2cfbe;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            color: #5f3e2e;
+            text-decoration: none;
+            margin: 0 0.5rem;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            background: #c9b19c;
+        }
+
+        footer {
+            background: #e8ddd2;
+            text-align: center;
+            padding: 1.2rem;
+            color: #5e3e2e;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .modal-content h3 {
+            color: #9b6a4c;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .modal-content p {
+            margin: 0.8rem 0;
+            font-size: 1.1rem;
+        }
+        .modal-content .phone {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #b47c5e;
+        }
+        .modal-content .tg {
+            font-size: 1.2rem;
+            color: #5f3e2e;
+        }
+        .close-modal {
+            background: #b47c5e;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .close-modal:hover {
+            background: #9b6346;
+        }
+
+        @media (max-width: 700px) {
+            .products-grid { gap: 1.2rem; }
+            .product-card { width: 260px; }
+            .logo h1 { font-size: 2rem; }
+            nav { gap: 1rem; }
+        }
+
+        .back-button {
+            text-align: center;
+            margin: 1rem 0 2rem;
+        }
+        .back-btn {
+            display: inline-block;
+            background: #e2cfbe;
+            color: #5f3e2e;
+            text-decoration: none;
+            padding: 0.6rem 2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .back-btn:hover {
+            background: #c9b19c;
+            transform: translateX(-3px);
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">
+        <h1>Mil_socks</h1>
+    </div>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="#ready" class="active">Готовые изделия</a>
+        <a href="index.html#care">Уход за изделиями</a>
+        <a href="index.html#about">Обо мне</a>
+        <a href="index.html#contacts">Контакты</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="page-title">
+        <h2>Наши игрушки</h2>
+        <p>Мишки, связанные с любовью и душой</p>
+    </div>
+
+    <div class="products-grid">
+        <div class="product-card">
+            <div class="product-img" style="background-image: url('алтай.jpg');"></div>
+            <h3>Мишка "Алтай"</h3>
+            <div class="price">4 800 ₽</div>
+            <button class="btn-order" onclick="showContactModal()">Заказать</button>
+        </div>
+        <div class="product-card">
+            <div class="product-img" style="background-image: url('морошка.jpg');"></div>
+            <h3>Мишка "Морошка"</h3>
+            <div class="price">4 800 ₽</div>
+            <button class="btn-order" onclick="showContactModal()">Заказать</button>
+        </div>
+        <div class="product-card">
+            <div class="product-img" style="background-image: url('осенний.jpg');"></div>
+            <h3>Мишка "Осенний"</h3>
+            <div class="price">3 800 ₽</div>
+            <button class="btn-order" onclick="showContactModal()">Заказать</button>
+        </div>
+    </div>
+    
+    <div class="back-button">
+        <button class="back-btn" onclick="history.back();">← Назад</button>
+    </div>
+
+    <div class="contact-block">
+        <h3>Mil_socks</h3>
+        <div class="contact-info">
+            <p>Для связи: <strong>+7 912 401-87-05</strong></p>
+            <p>Email: <strong>irina2507lev@gmail.com</strong></p>
+        </div>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">VK</a>
+            <a href="#">Telegram</a>
+        </div>
+    </div>
+</div>
+
+<div id="contactModal" class="modal">
+    <div class="modal-content">
+        <h3>Mil_socks</h3>
+        <p><strong>Милованова Ирина</strong></p>
+        <p class="phone">📞 +7 (912) 401-87-05</p>
+        <p class="tg">✈️ Telegram: <strong>@mil_socks</strong></p>
+        <button class="close-modal" onclick="closeModal()">Закрыть</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Mil_socks — Вязаные изделия с душой. Все права защищены.</p>
+    <p>Согреваем ваши сердца и ножки</p>
+</footer>
+
+<script>
+    function showContactModal() {
+        document.getElementById('contactModal').style.display = 'flex';
+    }
+    function closeModal() {
+        document.getElementById('contactModal').style.display = 'none';
+    }
+    window.onclick = function(event) {
+        const modal = document.getElementById('contactModal');
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>
